@@ -1,0 +1,49 @@
+# Transkript konverzacije: Klase Ekvivalencije za IT Prodavnicu
+
+**Datum:** 9. april 2026.  
+**Učesnici:** Korisnik i Gemini (AI asistent)
+
+---
+
+## 1. Korisnikov zahtev
+Kompanija za prodaju IT opreme putem pošte naplaćuje poštarinu i pakovanje.
+Poštarina se naplaćuje:
+* **195** za porudžbine vrednosti do 1500
+* **295** za porudžbine vrednosti od 1500 do 5000
+* **Besplatno** za porudžbine vrednosti veće od 5000.
+
+**Zadatak:** Izraditi validne i nevalidne KLASE EKVIVALENCIJE, njihove PREDSTAVNIKE i IZLAZE u dve odvojene tabele.
+
+---
+
+## 2. Odgovor asistenta
+
+### Validne klase ekvivalencije
+Ove klase predstavljaju dozvoljene vrednosti unutar definisanih poslovnih pravila.
+
+| KLASE EKVIVALENCIJE | PREDSTAVNICI | IZLAZI (Poštarina) |
+| :--- | :--- | :--- |
+| Porudžbine male vrednosti ($0 < x \le 1500$) | 500 | 195 |
+| Porudžbine srednje vrednosti ($1500 < x \le 5000$) | 3000 | 295 |
+| Porudžbine velike vrednosti ($x > 5000$) | 6500 | 0 (Besplatno) |
+
+---
+
+### Nevalidne klase ekvivalencije
+Ove klase testiraju kako sistem reaguje na podatke koji su logički ili tipski neispravni.
+
+| KLASE EKVIVALENCIJE | PREDSTAVNICI | IZLAZI |
+| :--- | :--- | :--- |
+| Nulta vrednost porudžbine ($x = 0$) | 0 | Greška / Nema isporuke |
+| Negativna vrednost porudžbine ($x < 0$) | -100 | Poruka o grešci (Nevalidan iznos) |
+| Ne-numerički unos (Tip podataka) | "abc" | Poruka o grešci (Samo brojevi) |
+| Prazno polje (Null vrednost) | (ostavljeno prazno) | Poruka o grešci (Obavezno polje) |
+
+---
+
+## 3. Dodatne napomene za fakultet
+* **Analiza graničnih vrednosti (BVA):** Pored klasa ekvivalencije, preporučuje se i testiranje granica (1500 i 5000) kako bi se osiguralo da su operatori poređenja pravilno postavljeni u kodu.
+* **Pretpostavka:** U analizi je uzeto da je 1500 uključeno u prvu kategoriju, a 5000 u drugu, shodno formulaciji "do" i "od-do".
+
+---
+*Dokument generisan od strane Gemini AI - 2026.*
